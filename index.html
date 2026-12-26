@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b101a">
+  <title>Redline: Outrun the Jesko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="Racing game scene"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Redline home"><span class="brand-mark">R</span><span>REDLINE<span class="brand-dot">.</span></span></a>
+      <div class="race-tag"><i></i> CANYON RUN <b>01</b></div>
+      <button class="icon-button sound-button" id="soundButton" title="Toggle sound" aria-label="Toggle sound"><span id="soundIcon">♫</span></button>
+    </header>
+    <section class="race-hud" id="raceHud" aria-live="polite">
+      <div class="hud-left">
+        <div class="hud-label">DISTANCE TO FINISH</div>
+        <div class="distance-read"><span id="distance">1,600</span><small>M</small></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div><span class="progress-marker" id="rivalMarker"></span></div>
+        <div class="progress-legend"><span>YOU</span><span class="rival-legend"><i></i> MAYA</span></div>
+      </div>
+      <div class="rival-chip"><span class="rival-pulse"></span><div><small>YOUR RIVAL</small><strong>MAYA <em>·</em> JESKO</strong></div><span class="rival-gap" id="rivalGap">+24 m</span></div>
+      <div class="hud-right"><div class="speedometer"><span class="speed-label">SPEED</span><div><strong id="speed">220</strong><small>KM/H</small></div></div><div class="nitro-box"><div class="nitro-title"><span>⚡ NITRO</span><span id="nitroText">100%</span></div><div class="nitro-track"><div id="nitroFill"></div></div></div></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="mobile-controls" id="mobileControls" aria-label="Touch controls">
+      <button class="touch-btn steer-btn" data-control="left" aria-label="Steer left">‹</button>
+      <button class="touch-btn boost-btn" data-control="boost" aria-label="Boost"><span>⚡</span><small>BOOST</small></button>
+      <button class="touch-btn steer-btn" data-control="right" aria-label="Steer right">›</button>
+    </div>
+    <button class="pause-button" id="pauseButton" aria-label="Pause race">Ⅱ</button>
+    <section class="overlay" id="startScreen">
+      <div class="intro-card">
+        <div class="eyebrow"><span></span> ONE ROAD. ONE RIVAL.</div>
+        <h1>OUTRUN<br><span>THE</span> REDLINE.</h1>
+        <p class="intro-copy">A red Koenigsegg Jesko is on your tail. Maya never eases off. <strong>Make it to the finish first.</strong></p>
+        <div class="rival-preview"><div class="mini-car-wrap"><div class="mini-car"><i></i><b></b></div></div><div class="driver-copy"><small>THE RIVAL</small><strong>Maya</strong><span>Red Jesko · No. 01</span></div><div class="driver-quote">“Try to keep up.”</div></div>
+        <button class="primary-button" id="startButton">START YOUR ENGINE <span>↗</span></button>
+        <div class="control-hint"><span class="key">←</span><span class="key">→</span> STEER <i>·</i> <span class="key wide">SPACE</span> NITRO</div>
+      </div>
+      <div class="screen-foot"><span>DESERT HIGHWAY · 1.6 KM SPRINT</span><span>NO SECOND PLACE</span></div>
+    </section>
+    <section class="overlay hidden" id="pauseScreen">
+      <div class="result-card pause-card"><div class="eyebrow"><span></span> PIT STOP</div><h2>RACE<br><span>PAUSED.</span></h2><p>Catch your breath. Maya won't.</p><button class="primary-button" id="resumeButton">BACK TO THE ROAD <span>↗</span></button><div class="control-hint">PRESS <span class="key">P</span> TO RESUME</div></div>
+    </section>
+    <section class="overlay hidden" id="finishScreen">
+      <div class="result-card"><div class="eyebrow" id="finishEyebrow"><span></span> FINISH LINE</div><h2 id="finishTitle">YOU<br><span>GOT AWAY.</span></h2><p id="finishCopy">Maya's still looking at your taillights.</p><div class="finish-stats"><div><small>YOUR TOP SPEED</small><strong><span id="topSpeed">0</span><i> KM/H</i></strong></div><div><small>ROAD RIVALS PASSED</small><strong id="passedCount">0</strong></div></div><button class="primary-button" id="restartButton">RUN IT BACK <span>↻</span></button>
+      </div>
+    </section>
+    <div class="countdown hidden" id="countdown">3</div>
+    <footer class="bottom-note"><span>WIND IT OUT <b>·</b> WATCH THE TRAFFIC <b>·</b> SAVE YOUR NITRO</span><span class="sound-note">SOUND ON <span>♪</span></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
